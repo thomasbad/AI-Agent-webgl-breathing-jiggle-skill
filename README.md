@@ -1,5 +1,9 @@
 # WebGL Breathing & Bust Physics Skill
 
+> 我知道這是個很蠢的Skill，但我發現應該會有人用到
+>
+> I know this is a silly skill, but I realised somebody probably has a use for it.
+
 **English** | [繁體中文](#繁體中文)
 
 An AI-agent skill for animating a **static female character illustration** in a web app with natural **breathing** and spring-driven **bust jiggle** — using a single-texture WebGL UV warp with weight masks, so there is **no ghosting / double edges, no background movement, and no limb displacement**. Proven on iPhone Safari PWA; includes the parameters, interaction rules, iOS pitfalls, and a list of failed routes you should not retry.
