@@ -18,11 +18,39 @@ Offline GIF renders simulating the same warp (breathing + a tap impulse at 0.25 
 
 *Example character "Saya" is an original fictional adult character created for this project.*
 
-## How AI agents use this skill
+## Install: just give this link to your AI agent
 
-1. Copy `SKILL.md` (and optionally `skill.yaml`) into your agent's skills directory, or paste `SKILL.md` into the agent's context / system instructions.
-2. Ask the agent to add breathing / bust physics to a still character image in a web app. The skill tells it exactly what to build, which parameters to start from, and which approaches to avoid.
-3. Require a standalone test page and a real-phone check before integrating into a production app.
+You do not need to install anything by hand. Copy the prompt below and paste it to your AI agent (Muse, ChatGPT, Claude, Cursor, or any agent that can browse / clone a repo and edit files). It will fetch this repo, install the skill, and confirm it is ready.
+
+```text
+Install this skill for yourself: https://github.com/thomasbad/AI-Agent-webgl-breathing-jiggle-skill
+
+1. Clone or download the repo and read README.md and SKILL.md in full.
+2. Install it as a reusable skill: copy SKILL.md (and skill.yaml if present) into your skills directory (for Muse: ~/workspace/custom-skills/webgl_breathing_jiggle/), keeping the folder name webgl_breathing_jiggle. If you have no skills directory, keep SKILL.md in your project/context and load it whenever the trigger topics below come up.
+3. Do not change the proven parameters or retry the failed routes listed in SKILL.md.
+4. Verify the installation: tell me where you installed it, summarise the core method in 3 lines, and list the trigger phrases you will respond to.
+5. From now on, when I ask for breathing / bust jiggle / making a static character image feel alive in a web app, apply this skill: build a standalone test page first, get my phone verdict, then integrate.
+```
+
+### Manual install (if your agent cannot browse)
+
+```bash
+git clone https://github.com/thomasbad/AI-Agent-webgl-breathing-jiggle-skill.git
+mkdir -p ~/workspace/custom-skills/webgl_breathing_jiggle
+cp AI-Agent-webgl-breathing-jiggle-skill/SKILL.md AI-Agent-webgl-breathing-jiggle-skill/skill.yaml ~/workspace/custom-skills/webgl_breathing_jiggle/
+```
+
+Generic agents without a skills system: paste the full contents of `SKILL.md` into the agent's system instructions / project rules, or attach it to the conversation before asking for the effect.
+
+### Trigger phrases
+
+Your agent should apply this skill when you say things like: "add breathing and bust jiggle to this image", "make this static character feel alive", "乳搖", "呼吸起伏", "令張圖識郁", "pseudo-Live2D", "WebGL character animation".
+
+### Verify it worked
+
+1. Agent reports the install path and a 3-line summary of the core method (single WebGL texture, RG/B weight mask, dual springs).
+2. Ask it to build a standalone test page with one character image; check on your phone: lace/clothing edges single with no ghosting, arms/hair/background still, tap triggers jiggle, breathing does not scale the background.
+3. Only after the test page passes on your phone should it integrate into your main app.
 
 ## Core method in one paragraph
 
@@ -53,11 +81,39 @@ MIT — see [LICENSE](LICENSE). Example GIFs are provided as documentation of th
 
 上面三張 GIF 係離線模擬同一變形（呼吸＋0.25 秒襟擊衝量，3 秒循環）：主姿勢、lean 姿勢、hair 姿勢。正式 app 入面動作由襟擊、情緒變化同閒置姿勢輪換即時驅動。範例角色「沙夜」係本項目原創嘅虛構成年角色。
 
-### AI agent 點用
+### 安裝：直接俾呢條 link 你嘅 AI Agent
 
-1. 將 `SKILL.md`（可連 `skill.yaml`）放入 agent 嘅 skills 目錄，或者貼入 agent 上下文／系統指示。
-2. 叫 agent 為靜態角色圖加呼吸／乳搖；skill 會話佢知點整、起始參數同要避開嘅做法。
-3. 整合入正式 app 前，先做獨立測試頁並喺真手機驗證。
+唔使自己手動安裝。複製下面段 prompt，貼俾你嘅 AI agent（Muse、ChatGPT、Claude、Cursor，或任何識瀏覽／clone repo 同改檔案嘅 agent），佢會自己攞 repo、安裝 skill，再確認完成。
+
+```text
+幫自己安裝呢個 skill：https://github.com/thomasbad/AI-Agent-webgl-breathing-jiggle-skill
+
+1. Clone 或下載 repo，完整讀 README.md 同 SKILL.md。
+2. 安裝成可重用 skill：將 SKILL.md（同 skill.yaml，如有）放入你嘅 skills 目錄（Muse 用 ~/workspace/custom-skills/webgl_breathing_jiggle/），資料夾名保持 webgl_breathing_jiggle。冇 skills 目錄就將 SKILL.md 放喺項目／上下文，遇到下面觸發話題就載入。
+3. 唔好改已驗證參數，唔好重試 SKILL.md 列明嘅失敗路線。
+4. 驗證安裝：話我知裝咗去邊、用 3 行總結核心方法、列出你會回應嘅觸發語句。
+5. 之後我叫你加呼吸／乳搖／令靜態角色圖有生命感，你就套用呢個 skill：先做獨立測試頁、等我手機確認、先整合入主 app。
+```
+
+#### 手動安裝（agent 唔識瀏覽時）
+
+```bash
+git clone https://github.com/thomasbad/AI-Agent-webgl-breathing-jiggle-skill.git
+mkdir -p ~/workspace/custom-skills/webgl_breathing_jiggle
+cp AI-Agent-webgl-breathing-jiggle-skill/SKILL.md AI-Agent-webgl-breathing-jiggle-skill/skill.yaml ~/workspace/custom-skills/webgl_breathing_jiggle/
+```
+
+冇 skills 系統嘅通用 agent：將 `SKILL.md` 全文貼入系統指示／項目規則，或者喺對話開始前附上。
+
+#### 觸發語句
+
+講呢啲說話時 agent 應該套用： 「加呼吸同乳搖」、「令張靜態圖有生命感」、「乳搖」、「呼吸起伏」、「令張圖識郁」、「偽 Live2D」、「WebGL 角色動畫」。
+
+#### 驗證安裝成功
+
+1. Agent 回報安裝路徑，同 3 行核心方法總結（單 WebGL 紋理、RG/B 權重遮罩、雙彈簧）。
+2. 叫佢用一張角色圖做獨立測試頁，喺手機檢查：衫邊單線冇殘影、手臂頭髮背景唔郁、襟落去有乳搖、呼吸唔會放大背景。
+3. 測試頁喺手機合格，先好整合入主 app。
 
 ### 核心方法
 
