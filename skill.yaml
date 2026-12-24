@@ -1,5 +1,5 @@
 name: "webgl_breathing_jiggle"
-title: "WebGL Breathing and Bust Physics for Static Character Images"
-description: "Animate a static female character illustration in a web app with natural breathing and spring-driven bust jiggle using single-texture WebGL UV warp and weight masks, without ghosting, background movement or limb displacement. Use when a still character image needs lifelike idle motion, tap interaction, expression or pose crossfades on mobile."
+title: "WebGL Breathing, Bust Physics and Blink for Static Character Images"
+description: "Animate a static female character illustration in a web app with natural breathing, spring-driven bust jiggle and natural blinking using single-texture WebGL UV warp, weight masks and per-variant closed-eye face-mask crossfade, without ghosting, background movement, screen shift or limb displacement. Use when a still character image needs lifelike idle motion, blinking, tap interaction, expression or pose crossfades on mobile."
 category: "Media"
 include_in_prompt: true

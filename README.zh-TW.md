@@ -10,7 +10,7 @@
 >
 > 1. 直接下載 raw 檔案：[`SKILL.md`](https://raw.githubusercontent.com/thomasbad/AI-Agent-webgl-breathing-jiggle-skill/main/SKILL.md) 與 [`skill.yaml`](https://raw.githubusercontent.com/thomasbad/AI-Agent-webgl-breathing-jiggle-skill/main/skill.yaml)；或 clone 程式庫：`git clone https://github.com/thomasbad/AI-Agent-webgl-breathing-jiggle-skill.git`，再在根目錄找到這兩個檔案。
 > 2. 完整閱讀 `SKILL.md`，把兩個檔案安裝至你的 Skills 目錄，資料夾名為 `webgl_breathing_jiggle/`（Muse：`~/workspace/custom-skills/webgl_breathing_jiggle/`）。若沒有 Skills 系統，把 `SKILL.md` 載入項目規則或上下文。
-> 3. 觸發話題：呼吸、乳搖、偽 Live2D、令靜態角色圖片呈現生命感。不要更改已驗證參數，也不要重試 `SKILL.md` 列明的失敗路線。
+> 3. 觸發話題：呼吸、乳搖、眨眼、偽 Live2D、令靜態角色圖片呈現生命感。不要更改已驗證參數，也不要重試 `SKILL.md` 列明的失敗路線。
 > 4. 驗證安裝：回報安裝路徑、以三行總結核心方法、列出觸發語句；先製作獨立測試頁，經用戶手機確認後才整合至主應用。
 
 > 我知道這是個很蠢的 Skill，但我發現應該會有人用到。
@@ -50,17 +50,19 @@ cp AI-Agent-webgl-breathing-jiggle-skill/SKILL.md AI-Agent-webgl-breathing-jiggl
 
 #### 觸發語句
 
-當用戶說出以下內容時，Agent 應套用此 Skill：「加入呼吸與乳搖」、「令靜態圖片呈現生命感」、「乳搖」、「呼吸起伏」、「偽 Live2D」、「WebGL 角色動畫」。
+當用戶說出以下內容時，Agent 應套用此 Skill：「加入呼吸與乳搖」、「令靜態圖片呈現生命感」、「乳搖」、「呼吸起伏」、「偽 Live2D」、「WebGL 角色動畫」、「自然眨眼」。
 
 #### 驗證安裝成功
 
 1. Agent 回報安裝路徑，並以三行總結核心方法（單一 WebGL 紋理、RG/B 權重遮罩、雙彈簧）。
-2. 要求它以一張角色圖片製作獨立測試頁，並在手機上檢查：衣物邊緣為單線且無殘影、手臂與頭髮及背景保持靜止、點擊觸發乳搖、呼吸不會放大背景。
+2. 要求它以一張角色圖片製作獨立測試頁，並在手機上檢查：衣物邊緣為單線且無殘影、手臂與頭髮及背景保持靜止、點擊觸發乳搖、呼吸不會放大背景、主圖／表情／姿勢眨眼時雙眼閉合且畫面不偏移、不左右縮、不放大。
 3. 測試頁在手機上合格後，才整合至主應用。
 
 ### 核心方法
 
 只渲染**一張**圖片作為 WebGL1 紋理，在片段著色器中扭曲 UV 座標。權重遮罩分為三個通道：**R = 左胸、G = 右胸、B = 上身呼吸**；手臂、髮邊、翅膀、尾巴與背景的權重為零。硬邊（例如蕾絲邊）的權重保持均勻，邊緣隨胸部一同移動，不會變成雙線。左右胸各有獨立彈簧（剛度 36、阻尼 3.6、點擊衝量 48、呼吸驅動約 6.8px、120Hz 固定步長積分）；呼吸在著色器內完成，圖片中原有的背景不會跟隨縮放。
+
+**眨眼：**為*每一個* variant（服裝 × 表情 × 姿勢）生成閉眼版，逐個校正對齊（sx/sy/dx/dy）與眼位，只在著色器的面部羽化橢圓範圍內交叉淡化；橢圓外畫面完全靜止，因此不會整體偏移或左右縮。已驗證時序：每 2.8 秒眨一次、閉眼保持約 130ms。先以獨立測試頁在手機逐個 variant 測試，合格後才整合，並刪除測試頁。
 
 ### 失敗路線（請勿原封不動重試）
 
@@ -70,6 +72,9 @@ cp AI-Agent-webgl-breathing-jiggle-skill/SKILL.md AI-Agent-webgl-breathing-jiggl
 - 修補底圖加胸部切層 → 切層包覆手臂，導致手臂一同移位。
 - 由單張插畫自動生成真 Live2D → 技術上可行，但陪伴感欠佳，且一個模型只能對應一套服裝與一個姿勢。
 - 去背切層（isnet／u2net／BEN2 等）→ 翅膀與尾巴被裁走、出現白暈，手機上鋸齒嚴重。
+- 眼帶貼圖眨眼 → 臉部縮小、面紅與膚色不合，無法自然貼合。
+- 全圖交叉淡化眨眼 → 整個畫面偏移／左右縮（閉眼圖窄約 2.5%）。
+- 著色器畫眼皮線／UV 壓縮眨眼 → 手機上效果非常差，眼睛不自然。
 
 完整細節、參數與品質檢查清單：**[SKILL.md](SKILL.md)**
 
