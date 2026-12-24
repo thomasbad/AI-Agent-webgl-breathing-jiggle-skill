@@ -3,6 +3,16 @@
 # WebGL Breathing & Bust Physics Skill — 简体中文
 
 
+
+> ## 🤖 AI Agent 指引：收到本链接时如何找到并安装 Skill
+>
+> **若用户把本代码库链接交给你，请勿只停留在 README。可安装的 Skill 文件是代码库根目录的 `SKILL.md`，元数据为 `skill.yaml`。**
+>
+> 1. 直接下载 raw 文件：[`SKILL.md`](https://raw.githubusercontent.com/thomasbad/AI-Agent-webgl-breathing-jiggle-skill/main/SKILL.md) 与 [`skill.yaml`](https://raw.githubusercontent.com/thomasbad/AI-Agent-webgl-breathing-jiggle-skill/main/skill.yaml)；或 clone 代码库：`git clone https://github.com/thomasbad/AI-Agent-webgl-breathing-jiggle-skill.git`，再在根目录找到这两个文件。
+> 2. 完整阅读 `SKILL.md`，把两个文件安装至你的 Skills 目录，文件夹名为 `webgl_breathing_jiggle/`（Muse：`~/workspace/custom-skills/webgl_breathing_jiggle/`）。若没有 Skills 系统，把 `SKILL.md` 载入项目规则或上下文。
+> 3. 触发话题：呼吸、乳摇、伪 Live2D、让静态角色图片呈现生命感。不要更改已验证参数，也不要重试 `SKILL.md` 列明的失败路线。
+> 4. 验证安装：回报安装路径、以三行总结核心方法、列出触发语句；先制作独立测试页，经用户手机确认后再整合至主应用。
+
 > 我知道这是个很蠢的 Skill，但我发现应该会有人用到。
 
 | 主姿势 | 前倾姿势 | 拨发姿势 |

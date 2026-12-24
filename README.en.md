@@ -3,6 +3,16 @@
 # WebGL Breathing & Bust Physics Skill — English
 
 
+
+> ## 🤖 AI agent guide: how to find and install the skill from this link
+>
+> **If a user gives you this repository URL, do not stop at the README. The installable skill file is `SKILL.md` in the repository root, with metadata in `skill.yaml`.**
+>
+> 1. Fetch the raw files directly: [`SKILL.md`](https://raw.githubusercontent.com/thomasbad/AI-Agent-webgl-breathing-jiggle-skill/main/SKILL.md) and [`skill.yaml`](https://raw.githubusercontent.com/thomasbad/AI-Agent-webgl-breathing-jiggle-skill/main/skill.yaml) — or clone the repo: `git clone https://github.com/thomasbad/AI-Agent-webgl-breathing-jiggle-skill.git` and locate both files in the root.
+> 2. Read `SKILL.md` in full, then install both files into your skills directory as `webgl_breathing_jiggle/` (Muse: `~/workspace/custom-skills/webgl_breathing_jiggle/`). If you have no skills system, load `SKILL.md` into your project rules / context.
+> 3. Triggers: breathing, bust jiggle, pseudo-Live2D, making a static character image feel alive. Do not change the proven parameters or retry the failed routes listed in `SKILL.md`.
+> 4. Verify: report the install path, summarise the core method in 3 lines, and list your trigger phrases. Build a standalone test page first and get the user's phone verdict before integrating.
+
 > I know this is a silly skill, but I realised somebody probably has a use for it.
 
 | Master pose | Lean pose | Hair pose |
